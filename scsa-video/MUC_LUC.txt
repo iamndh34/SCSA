@@ -1,0 +1,50 @@
+00:00 SCSA
+00:27 Cùng ảnh, cùng tranh, hai kết quả
+00:59 Năm chặng, theo khung của buổi seminar
+01:26 Chặng 1 · Style transfer là gì, đã đi tới đâu?
+01:33 Style transfer: giữ bố cục, thay lớp áo
+02:15 Vì sao quan trọng: style transfer dùng ở đâu
+03:04 Mười năm style transfer, sáu bước
+04:12 Cùng một cặp ảnh, bốn phương pháp
+05:28 Chặng 2 · Vì sao vách núi bị tô sai?
+05:38 Semantic: mỗi ảnh có thêm một bản đồ nhãn
+06:26 Bài toán: bộ bốn vào, một ảnh ra
+07:03 Ảnh được cắt thành lưới điểm
+07:41 Attention: hỏi, so, cân, trộn
+08:31 Softmax: chia trọng số theo độ giống
+09:04 Universal Attention: ai cũng nhìn tất cả
+09:40 Attention bằng một công thức
+10:15 Lỗi 1: lấy style từ sai vùng
+10:45 Lỗi 2 và 3: loang lổ, nhạt nhoà
+11:21 Ba lỗi, ba cách sửa
+11:49 SCSA trong một phút
+12:27 Chặng 3 · SCSA sửa thế nào?
+12:42 Toàn cảnh: SCSA nằm ở giữa
+13:42 SCA: hỏi bằng bản đồ nhãn
+14:26 AdaIN: đổi tông bằng hai con số
+15:00 S-AdaIN: đổi tông riêng từng vùng
+15:25 SSA: chỉ giữ một mảnh giống nhất
+16:07 Ba ma trận attention, nhìn là thấy khác
+16:42 SCA, SSA: cùng công thức, thêm mặt nạ M
+17:19 Trộn hai nhánh: chỉnh tông và nét
+18:02 Thuật toán SCSA: một lượt chạy, không train
+18:50 Cắm vào ba họ mô hình, không train lại
+19:30 Huấn luyện thế nào, và điểm mới ở đâu
+20:06 Chặng 4 · Sửa được bao nhiêu, kém ở đâu?
+20:19 Bốn thước đo, đọc trước khi xem số
+21:05 SSL: chấm style theo từng cặp vùng
+22:00 Kết quả thật trên ba họ mô hình
+22:41 Lỗi style theo vùng giảm 29–47%
+23:23 So với năm phương pháp semantic chuyên biệt
+24:02 Bỏ bớt một mảnh, lỗi tăng bao nhiêu?
+24:40 Điểm mạnh: đúng vùng mà không phải train
+25:14 Những điều SCSA chưa giải quyết
+25:53 Chặng 5 · Mang về gì, đi tiếp đâu?
+26:07 Chỉ lấy style từ vùng cùng nhãn
+26:34 Hướng phát triển: mỗi hạn chế một lối mở
+27:28 Bước tiếp: StyleGallery bỏ bản đồ nhãn
+28:10 Tranh không có trời: SCSA hỏng âm thầm
+29:10 Đề xuất: mặt nạ mềm theo độ tin cậy
+30:28 Cùng độ tin cậy, đem sang StyleGallery
+31:38 Kiểm chứng: cắt tranh, làm nhiễu bản đồ
+32:24 SCSA

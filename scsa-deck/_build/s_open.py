@@ -5,15 +5,23 @@ S = []
 # ---------------- cover ----------------
 sid = "cover"
 letters = "".join(f'<span class="cover-l">{ch}</span>' for ch in "SCSA")
-m = (f'<div id="cover-h" class="big" style="left:192px;top:300px;font-size:220px">{letters}</div>'
-     f'<p id="cover-sub" class="ln" style="left:192px;top:520px;width:840px;font-size:52px;font-weight:700">{words("Dạy attention nhìn đúng vùng khi chuyển phong cách cho ảnh", "cover-w", ("đúng","vùng"))}</p>'
-     f'{line("cover-paper", "Semantic Continuous-Sparse Attention for Arbitrary Semantic Style Transfer · CVPR 2025", 760, 30, width=780, weight=500, color=INK2)}'
-     f'{line("cover-au", "Chunnan Shang, Hongwei Wang, Zhizhong Wang, Xiangming Meng · Zhejiang University", 850, 30, width=780, weight=500, color=INK2)}'
+m = (line("cover-org", "Trường Đại học Công nghệ Thông tin · ĐHQG TP.HCM", 108, 26, width=780, weight=600, color=ACC)
+     + f'<div id="cover-h" class="big" style="left:192px;top:190px;font-size:220px">{letters}</div>'
+     f'<p id="cover-sub" class="ln" style="left:192px;top:410px;width:840px;font-size:52px;font-weight:700">{words("Dạy attention nhìn đúng vùng khi chuyển phong cách cho ảnh", "cover-w", ("đúng","vùng"))}</p>'
+     f'{line("cover-paper", "Semantic Continuous-Sparse Attention for Arbitrary Semantic Style Transfer · CVPR 2025", 600, 30, width=780, weight=500, color=INK2)}'
+     f'{line("cover-au", "Chunnan Shang, Hongwei Wang, Zhizhong Wang, Xiangming Meng · Zhejiang University", 690, 30, width=780, weight=500, color=INK2)}'
+     + '<div id="cover-who" style="position:absolute;left:192px;top:796px;width:800px;height:160px;border-top:2px solid #C9CDD3">'
+     + label("cover-who-l2", "GIẢNG VIÊN MÔN HỌC", 0, 26, w=300, size=22, color=ACC, weight=700)
+     + label("cover-who-g", "TS. Dương Việt Hằng", 300, 20, w=500, size=30, weight=700)
+     + label("cover-who-l1", "NHÓM TRÌNH BÀY", 0, 82, w=300, size=22, color=ACC, weight=700)
+     + label("cover-who-n1", "Nguyễn Dương Hải · 250101015", 300, 78, w=500, size=28, weight=500)
+     + label("cover-who-n2", "Trịnh Tuấn Nam · 250101046", 300, 116, w=500, size=28, weight=500)
+     + '</div>'
      + print_img("cover-p1", IMG + "29.jpg", 1010, 150, 330, rot=-2)
      + print_img("cover-p2", IMG + "29_paint.jpg", 1384, 196, 320, rot=2)
      + print_img("cover-p3", IMG + "ex1_sanet_scsa.png", 1170, 560, 360, rot=-1))
 js = "\n".join([f'tl.fromTo(".cover-l",{{opacity:0.3,filter:"blur(6px)"}},{{opacity:1,filter:"blur(0px)",duration:0.18,ease:"power2.out",stagger:0.1}},0.2);',
-               WORDS("cover-w", 0.7), FADE("#cover-paper", 1.2, 0.4), FADE("#cover-au", 1.35, 0.4),
+               WORDS("cover-w", 0.7), FADE("#cover-paper", 1.2, 0.4), FADE("#cover-au", 1.35, 0.4), FADE("#cover-org", 0.1, 0.4), FADE("#cover-who", 1.6, 0.4),
                PLACE("#cover-p1", 0.4), PLACE("#cover-p2", 0.7), PLACE("#cover-p3", 1.5)])
 S.append(dict(id=sid, label="Bìa", dur=3.0, frags=[2.4], html=m, js=js, title="SCSA",
   notes="Chào mọi người. Hôm nay mình trình bày SCSA, một paper ở CVPR 2025. Mình giả định mọi người chưa biết style transfer. Ba bức ảnh bên phải là thật, lấy từ repo của tác giả: ảnh chụp thung lũng Yosemite, một bức tranh núi, và kết quả khi tô ảnh chụp theo phong cách bức tranh bằng SCSA. Cả buổi hôm nay mình sẽ dùng đúng cặp ảnh này để giải thích từng bước."))

@@ -82,3 +82,13 @@
 - Slide "Mười năm": ảnh StyleID nay là `cmp_styleid.jpg` (chạy thật trên mẫu 29, `styleid_nst.py`). Slide vẫn lấy SANet + SCSA làm ví dụ chính (theo yêu cầu người dùng); StyleID + SCSA chỉ có trong notebook.
 - Slide "Kết quả thật" thêm bước 4: lưới 2 × 3 trên mẫu 29 (gốc / + SCSA × SANet, StyTr2, StyleID), ảnh từ compare_style_transfer.ipynb (`cmp_stytr2*.jpg`, `cmp_styleid*.jpg`). Ba bước đầu vẫn là ví dụ của paper; SANet + SCSA vẫn là ví dụ chính ở các slide khác.
 - Slide "Mười năm" tách mốc "2019–22 SANet, StyTr2" thành hai mốc 2019 SANet và 2022 StyTr2, mỗi mốc một ảnh mẫu 29 (`cmp_stytr2.jpg`); tiêu đề thành "sáu bước", 7 bước bấm.
+
+## Bản 6 (2026-11-28) — đưa proposal Soft-SCSA vào chặng 5
+- Nguồn: `proposal/07-proposal-khac-phuc-scsa.md` (báo cáo giảng viên, ~10 trang; PDF/DOCX cùng thư mục).
+- `future` viết lại: ba hướng đầu (map tay → tự chia + ghép vùng; vùng không cặp → lùi mềm về style chung; bản đồ sai → mặt nạ mềm) chung một gốc là mặt nạ cứng = proposal; hai hướng sau (chi phí, top-k) là mở rộng.
+- Ba slide mới trong `_build/s_prop.py`, đặt sau `next` (StyleGallery), trước `end`:
+  - `pfail` "Tranh không có trời: SCSA hỏng âm thầm": cắt 27% trên của 29_paint.jpg (≈ vùng trời theo 29_paint_sem), một điểm trời của ảnh → hàng attention sọc cấm → chia đều 1/N; S-AdaIN 0/0 = NaN lan toàn ảnh. Ghi rõ: đọc code gốc + chạy lại công thức, chưa chạy ảnh thật.
+  - `psoft` "Đề xuất: mặt nạ mềm theo độ tin cậy": SAM 2 → ghép vùng ↔ vùng → c; công thức π(k|q); thanh c = 0 (attention gốc) ↔ c = 1 (SCSA) với 4 vùng mẫu 29 (giá trị minh hoạ).
+  - `ptest` "Kiểm chứng: cắt tranh, làm nhiễu bản đồ": 4 mức cắt (sọc, minh hoạ), 3 bản đồ (gốc, lệch biên, đổi nhãn: `assets/img/29_paint_sem_n1.png`, `_n2.png`, tạo bằng PIL), 4 baseline + Soft-SCSA, 3 tiêu chí thành công.
+- BRIDGE: `next` → proposal; `pfail` → `psoft` → `ptest` → "Hết phần trình bày". Notes `limits` báo trước lỗi âm thầm.
+- Script: thêm mục slide 46–48, `end` thành 49, thêm 2 câu hỏi thường gặp, tổng ~119 phút. `npm run check`: 0 lỗi; export một file 7,8 MB, tải không lỗi JS (chưa bấm qua từng bước tự động).

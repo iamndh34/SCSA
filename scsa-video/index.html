@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>SCSA — video thuyết trình</title>
+<script src="assets/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/deck.css" />
+<style>
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-Regular.ttf') format('truetype'); font-weight:400; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-Medium.ttf') format('truetype'); font-weight:500; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-SemiBold.ttf') format('truetype'); font-weight:600; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-Bold.ttf') format('truetype'); font-weight:700; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype'); font-weight:800; font-display:block; }
+@font-face { font-family:'JetBrains Mono'; src:url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight:100 800; font-display:block; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1920px; height:1080px; overflow:hidden; background:#EDEFF1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1952.392" data-width="1920" data-height="1080">
+<div id="cover" class="clip" data-composition-id="cover" data-composition-src="compositions/cover.html" data-start="0.000" data-duration="27.200" data-label="Bìa" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="27.200" data-duration="32.700" data-label="Câu hỏi mở màn" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="roadmap" class="clip" data-composition-id="roadmap" data-composition-src="compositions/roadmap.html" data-start="59.900" data-duration="26.284" data-label="Lộ trình" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ch1" class="clip" data-composition-id="ch1" data-composition-src="compositions/ch1.html" data-start="86.184" data-duration="7.252" data-label="Chặng 1: Giới thiệu" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="st" class="clip" data-composition-id="st" data-composition-src="compositions/st.html" data-start="93.436" data-duration="41.848" data-label="Style transfer là gì" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="apps" class="clip" data-composition-id="apps" data-composition-src="compositions/apps.html" data-start="135.284" data-duration="48.844" data-label="Vì sao quan trọng" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="history" class="clip" data-composition-id="history" data-composition-src="compositions/history.html" data-start="184.128" data-duration="68.432" data-label="Mười năm" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="gens" class="clip" data-composition-id="gens" data-composition-src="compositions/gens.html" data-start="252.560" data-duration="75.748" data-label="Bốn phương pháp, một cặp ảnh" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ch2" class="clip" data-composition-id="ch2" data-composition-src="compositions/ch2.html" data-start="328.308" data-duration="10.606" data-label="Chặng 2: Bài toán và tổng quan" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="maps" class="clip" data-composition-id="maps" data-composition-src="compositions/maps.html" data-start="338.914" data-duration="48.064" data-label="Bản đồ nhãn" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="task" class="clip" data-composition-id="task" data-composition-src="compositions/task.html" data-start="386.978" data-duration="36.872" data-label="Phát biểu bài toán" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="grid" class="clip" data-composition-id="grid" data-composition-src="compositions/grid.html" data-start="423.850" data-duration="38.140" data-label="Lưới điểm" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="attn" class="clip" data-composition-id="attn" data-composition-src="compositions/attn.html" data-start="461.990" data-duration="49.164" data-label="Attention" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="softmax" class="clip" data-composition-id="softmax" data-composition-src="compositions/softmax.html" data-start="511.154" data-duration="33.780" data-label="Softmax" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ua" class="clip" data-composition-id="ua" data-composition-src="compositions/ua.html" data-start="544.934" data-duration="35.288" data-label="Universal Attention" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="uaf" class="clip" data-composition-id="uaf" data-composition-src="compositions/uaf.html" data-start="580.222" data-duration="35.196" data-label="Công thức attention" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="err1" class="clip" data-composition-id="err1" data-composition-src="compositions/err1.html" data-start="615.418" data-duration="30.484" data-label="Lỗi 1: sai vùng" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="err23" class="clip" data-composition-id="err23" data-composition-src="compositions/err23.html" data-start="645.902" data-duration="36.048" data-label="Lỗi 2 và 3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="fixmap" class="clip" data-composition-id="fixmap" data-composition-src="compositions/fixmap.html" data-start="681.950" data-duration="27.280" data-label="Ba lỗi, ba cách sửa" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="minute" class="clip" data-composition-id="minute" data-composition-src="compositions/minute.html" data-start="709.230" data-duration="38.672" data-label="SCSA trong một phút" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ch3" class="clip" data-composition-id="ch3" data-composition-src="compositions/ch3.html" data-start="747.902" data-duration="14.136" data-label="Chặng 3: Chi tiết kỹ thuật" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="pipe" class="clip" data-composition-id="pipe" data-composition-src="compositions/pipe.html" data-start="762.038" data-duration="60.420" data-label="Sơ đồ toàn cảnh" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="sca" class="clip" data-composition-id="sca" data-composition-src="compositions/sca.html" data-start="822.458" data-duration="44.492" data-label="SCA" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="adain" class="clip" data-composition-id="adain" data-composition-src="compositions/adain.html" data-start="866.950" data-duration="33.248" data-label="AdaIN" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="sadain" class="clip" data-composition-id="sadain" data-composition-src="compositions/sadain.html" data-start="900.198" data-duration="25.424" data-label="S-AdaIN" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ssa" class="clip" data-composition-id="ssa" data-composition-src="compositions/ssa.html" data-start="925.622" data-duration="42.292" data-label="SSA" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="matrices" class="clip" data-composition-id="matrices" data-composition-src="compositions/matrices.html" data-start="967.914" data-duration="34.516" data-label="Ba ma trận" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="maskf" class="clip" data-composition-id="maskf" data-composition-src="compositions/maskf.html" data-start="1002.430" data-duration="37.324" data-label="Công thức SCA, SSA" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="mix" class="clip" data-composition-id="mix" data-composition-src="compositions/mix.html" data-start="1039.754" data-duration="42.452" data-label="Trộn hai nhánh" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="algo" class="clip" data-composition-id="algo" data-composition-src="compositions/algo.html" data-start="1082.206" data-duration="47.804" data-label="Thuật toán" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="plug" class="clip" data-composition-id="plug" data-composition-src="compositions/plug.html" data-start="1130.010" data-duration="40.712" data-label="Cắm vào backbone" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="train" class="clip" data-composition-id="train" data-composition-src="compositions/train.html" data-start="1170.722" data-duration="35.840" data-label="Huấn luyện và điểm mới" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ch4" class="clip" data-composition-id="ch4" data-composition-src="compositions/ch4.html" data-start="1206.562" data-duration="13.246" data-label="Chặng 4: So sánh và thảo luận" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="metrics" class="clip" data-composition-id="metrics" data-composition-src="compositions/metrics.html" data-start="1219.808" data-duration="45.844" data-label="Bốn thước đo" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="sslx" class="clip" data-composition-id="sslx" data-composition-src="compositions/sslx.html" data-start="1265.652" data-duration="54.980" data-label="SSL đo gì" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="results" class="clip" data-composition-id="results" data-composition-src="compositions/results.html" data-start="1320.632" data-duration="40.688" data-label="Kết quả thật" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ssl" class="clip" data-composition-id="ssl" data-composition-src="compositions/ssl.html" data-start="1361.320" data-duration="42.448" data-label="Số liệu SSL" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="compare" class="clip" data-composition-id="compare" data-composition-src="compositions/compare.html" data-start="1403.768" data-duration="39.060" data-label="So với phương pháp khác" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ablation" class="clip" data-composition-id="ablation" data-composition-src="compositions/ablation.html" data-start="1442.828" data-duration="37.616" data-label="Ablation" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="strengths" class="clip" data-composition-id="strengths" data-composition-src="compositions/strengths.html" data-start="1480.444" data-duration="33.944" data-label="Điểm mạnh" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="limits" class="clip" data-composition-id="limits" data-composition-src="compositions/limits.html" data-start="1514.388" data-duration="39.028" data-label="Hạn chế" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ch5" class="clip" data-composition-id="ch5" data-composition-src="compositions/ch5.html" data-start="1553.416" data-duration="14.040" data-label="Chặng 5: Kết luận" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="summary" class="clip" data-composition-id="summary" data-composition-src="compositions/summary.html" data-start="1567.456" data-duration="27.016" data-label="Tóm tắt" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="future" class="clip" data-composition-id="future" data-composition-src="compositions/future.html" data-start="1594.472" data-duration="53.560" data-label="Hướng phát triển" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="next" class="clip" data-composition-id="next" data-composition-src="compositions/next.html" data-start="1648.032" data-duration="42.688" data-label="Bước tiếp: StyleGallery" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="pfail" class="clip" data-composition-id="pfail" data-composition-src="compositions/pfail.html" data-start="1690.720" data-duration="59.472" data-label="Lỗi khi lệch nhãn" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="psoft" class="clip" data-composition-id="psoft" data-composition-src="compositions/psoft.html" data-start="1750.192" data-duration="78.244" data-label="Đề xuất: Soft-SCSA" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="psg" class="clip" data-composition-id="psg" data-composition-src="compositions/psg.html" data-start="1828.436" data-duration="69.656" data-label="Soft-SG" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="ptest" class="clip" data-composition-id="ptest" data-composition-src="compositions/ptest.html" data-start="1898.092" data-duration="46.652" data-label="Kiểm chứng" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="1944.744" data-duration="7.648" data-label="Kết thúc" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<audio id="narration" src="assets/narration.wav" data-start="0" data-duration="1952.392" data-track-index="2" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+</body>
+</html>

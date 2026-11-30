@@ -17,3 +17,12 @@ __pycache__/
 scsa-deck/.hyperframes/artifacts/
 scsa-deck/.hyperframes/video-state-lock
 node_modules/
+
+# ── Video thuyết trình: sinh lại bằng tts_video.py + build_video.py
+scsa-video/assets/narration.wav
+scsa-video/renders/
+scsa-video/.hyperframes/
+scsa-video/.thumbnails/
+scsa-video/.waveform-cache/
+scsa-deck/.thumbnails/
+scsa-deck/.waveform-cache/

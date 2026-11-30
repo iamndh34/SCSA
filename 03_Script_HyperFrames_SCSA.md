@@ -3,7 +3,7 @@
 > Bộ slide: thư mục `scsa-deck/`, 46 slide, theme sáng. Thiết kế: `scsa-deck/SPEC.md`.
 > Paper: SCSA, CVPR 2025 — arXiv 2503.04119 · Code: github.com/scn-00/SCSA
 > Cập nhật ngày 2026-10-31 theo khung *Seminar Guidelines* của giảng viên: năm chặng Giới thiệu → Bài toán và tổng quan → Chi tiết kỹ thuật → So sánh và thảo luận → Kết luận; thêm công thức (giữ ở mức dễ hiểu: thay số của ví dụ quen thuộc) và thuật toán. Đã rà soát nội dung, logic, hoạt hình toàn deck.
-> Tổng thời lượng gợi ý: **~110 phút** nói + 10–15 phút hỏi đáp. Cần rút ngắn: xem mục “Nếu thiếu thời gian”.
+> Tổng thời lượng gợi ý: **~121,5 phút** nói + 10–15 phút hỏi đáp. Cần rút ngắn: xem mục “Nếu thiếu thời gian”.
 
 ## Cấu trúc theo khung của giảng viên
 
@@ -18,7 +18,7 @@
 | Comparison & Discussion | Compare with similar models/methods | 8 (Bốn phương pháp, một cặp ảnh), 35 (SSL đo gì), 37 (Số liệu SSL), 38 (So với phương pháp khác), 39 (Ablation) |
 | Comparison & Discussion | Strengths and limitations | 40 (Điểm mạnh), 41 (Hạn chế) |
 | Conclusion | Key takeaways | 43 (Tóm tắt) |
-| Conclusion | Future directions | 44 (Hướng phát triển), 45 (Bước tiếp: StyleGallery) |
+| Conclusion | Future directions | 44 (Hướng phát triển), 45 (Bước tiếp: StyleGallery), 46–49 (Proposal: lỗi khi lệch nhãn, Soft-SCSA, Soft-SG, kiểm chứng) |
 
 Mạch đi theo thứ tự của một bài báo khoa học: **động lực** (vì sao quan trọng) → **định nghĩa bài toán** → **cơ sở** (mô hình hiện nay làm thế nào) → **thách thức** (ba lỗi) → **phương pháp** (hình → công thức → thuật toán) → **thực nghiệm** (thiết lập → định tính → định lượng → so sánh → ablation) → **thảo luận** (mạnh, yếu) → **kết luận** (điều mang về, hướng tiếp).
 
@@ -88,7 +88,11 @@ Cấu trúc: một mạch hỏi → đáp. Câu hỏi mở màn (vì sao vách n
 | 43 | Chỉ lấy style từ vùng cùng nhãn | 3 | 2 phút |  |
 | 44 | Hướng phát triển: mỗi hạn chế một lối mở | 6 | 2,5 phút | proposal của nhóm |
 | 45 | Bước tiếp: StyleGallery bỏ bản đồ nhãn | 4 | 2,5 phút | arXiv 2603.10354 (CVPR 2026), Fig. 1(b) |
-| 46 | SCSA | 1 | 1 phút | kết quả thật từ paper |
+| 46 | Tranh không có trời: SCSA hỏng âm thầm | 5 | 3 phút | proposal: đọc code gốc + chạy lại công thức |
+| 47 | Đề xuất: mặt nạ mềm theo độ tin cậy | 5 | 3,5 phút | proposal; giá trị c minh hoạ |
+| 48 | Cùng độ tin cậy, đem sang StyleGallery | 5 | 2,5 phút | proposal mục 4.9; ArtFID từ bảng của SuRe |
+| 49 | Kiểm chứng: cắt tranh, làm nhiễu bản đồ | 4 | 2,5 phút | proposal |
+| 50 | SCSA | 1 | 1 phút | kết quả thật từ paper |
 
 
 ## Mở đầu (slide 1–3, ~4,5 phút)
@@ -554,9 +558,9 @@ Cấu trúc: một mạch hỏi → đáp. Câu hỏi mở màn (vì sao vách n
 
 - **Cần map nhãn:** Sáu điều chưa giải quyết. Một: phải tự có bản đồ nhãn, và nhãn hai bên phải khớp; tác giả tự nêu điều này.
 - **Bấm 1 · Dùng lại mảnh:** Hai: SSA chỉ lấy một điểm nên một mảnh tranh có thể bị dùng lại nhiều lần. Lưới ở giữa là kết quả SSA trên lưới minh hoạ, mỗi ô một mảnh tranh; một mảnh bị dùng 19 lần (khung magenta). Ở độ phân giải thật, điều này có thể gây lặp texture; paper chưa đo.
-- **Bấm 2 · Bốn điều thảo luận:** Chỉ 91 bộ tự tuyển. SSL do tác giả tự đặt. Chậm và tốn bộ nhớ hơn. Vùng của ảnh không có vùng cùng nhãn bên tranh thì cả hàng bị cấm, paper không nói xử lý thế nào. Thêm một cái giá thấy trong số liệu: StyleID cộng SCSA giữ bố cục kém hơn, CFSD 0,092 lên 0,118. Mỗi điều là một hướng phát triển, mình quay lại ở chặng cuối. Dẫn: Chặng 5: mang về gì.
+- **Bấm 2 · Bốn điều thảo luận:** Chỉ 91 bộ tự tuyển. SSL do tác giả tự đặt. Chậm và tốn bộ nhớ hơn. Vùng của ảnh không có vùng cùng nhãn bên tranh thì cả hàng bị cấm; paper không nói xử lý thế nào, nhóm đã kiểm tra trong code và thấy nó hỏng âm thầm, mình cho xem ở chặng cuối. Thêm một cái giá thấy trong số liệu: StyleID cộng SCSA giữ bố cục kém hơn, CFSD 0,092 lên 0,118. Mỗi điều là một hướng phát triển, mình quay lại ở chặng cuối. Dẫn: Chặng 5: mang về gì.
 
-## Chặng 5 · Kết luận (slide 42–46, ~8,5 phút)
+## Chặng 5 · Kết luận (slide 42–50, ~20 phút)
 
 > Khung giảng viên: *Key takeaways; future directions*
 
@@ -584,12 +588,12 @@ Cấu trúc: một mạch hỏi → đáp. Câu hỏi mở màn (vì sao vách n
 
 **Nói:**
 
-- **Map tự động:** Hướng phát triển, mỗi hạn chế một lối mở. Một: bản đồ nhãn đang vẽ tay. Hướng: sinh map tự động bằng mô hình phân đoạn như Grounded-SAM, hoặc SAM 2 cộng CLIP, rồi ghép nhãn hai bên bằng embedding văn bản, ví dụ cỏ với cánh đồng.
-- **Bấm 1 · Vùng không cặp:** Hai: vùng của ảnh không có cặp bên tranh. Hướng: phương án dự phòng, lùi về attention thường cho vùng đó, hoặc mượn vùng gần nghĩa nhất.
-- **Bấm 2 · Chi phí:** Ba: tốn thời gian và bộ nhớ, vì vẫn tính bảng N nhân M rồi mới cấm. Hướng: tính riêng từng vùng, chi phí còn tổng Nᵢ nhân Mᵢ; SSA thực chất là tìm láng giềng gần nhất nên dùng được thư viện tìm kiếm nhanh.
-- **Bấm 3 · Top-k:** Bốn: SSA top-1 cứng, dễ lặp texture. Hướng: top-k có nhiệt độ, giữ nét cọ mà mượt hơn ở biên vùng.
-- **Bấm 4 · Đánh giá:** Năm: mới đánh giá trên 91 bộ với thước đo tự đặt. Hướng: benchmark lớn MS-COCO nhân WikiArt, đo bằng thước độc lập như ArtFID, LPIPS, CLIP.
-- **Bấm 5 · Proposal:** Bốn hướng đầu chính là bốn module trong proposal của nhóm. Dẫn: Hướng thứ nhất đã có người làm: StyleGallery.
+- **Map tự động:** Hướng phát triển, mỗi hạn chế một lối mở. Một: bản đồ nhãn đang vẽ tay. Hướng: SAM 2 tự chia vùng cả ảnh lẫn tranh, rồi ghép thẳng vùng với vùng bằng đặc trưng DINOv2, CLIP, màu và vị trí. Không cần đặt tên nhãn, nên tranh trừu tượng cũng ghép được.
+- **Bấm 1 · Vùng không cặp:** Hai: vùng của ảnh không có cặp bên tranh. Hiện SCSA hỏng âm thầm ở đây, lát nữa mình cho xem. Hướng: lùi mềm về style chung của cả tranh, mức lùi tuỳ độ tin cậy của phép ghép.
+- **Bấm 2 · Mặt nạ mềm:** Ba: bản đồ chỉ cần sai một chút là vùng đó lấy style sai hẳn, vì mặt nạ chỉ có cho phép hoặc cấm. Hướng: mặt nạ mềm, ghép không chắc thì tin ít, chứ không cấm hẳn.
+- **Bấm 3 · Chi phí:** Bốn: tốn thời gian và bộ nhớ, vì vẫn tính bảng N nhân M rồi mới cấm. Hướng: tính riêng từng vùng, chi phí còn tổng Nᵢ nhân Mᵢ; SSA thực chất là tìm láng giềng gần nhất nên dùng được thư viện tìm kiếm nhanh.
+- **Bấm 4 · Top-k:** Năm: SSA top-1 cứng, dễ lặp texture. Hướng: top-k có nhiệt độ, giữ nét cọ mà mượt hơn ở biên vùng.
+- **Bấm 5 · Proposal:** Ba hướng đầu chung một gốc: mặt nạ cứng do người vẽ. Proposal của nhóm sửa đúng gốc đó; hai hướng sau là mở rộng. Dẫn: Hướng thứ nhất đã có người làm: StyleGallery.
 
 ### Slide 45 · Bước tiếp: StyleGallery bỏ bản đồ nhãn
 
@@ -600,9 +604,56 @@ Cấu trúc: một mạch hỏi → đáp. Câu hỏi mở màn (vì sao vách n
 - **SCSA cần map:** Hướng thứ nhất đã có người làm. Nhắc lại: SCSA cần bộ bốn, ảnh, tranh và hai bản đồ nhãn do người dùng vẽ hoặc lấy từ mô hình phân đoạn ngoài. Không có map thì không chạy được; đây là hạn chế lớn nhất khi đem ra dùng thật.
 - **Bấm 1 · StyleGallery:** StyleGallery, CVPR 2026, của He và cộng sự. Đầu vào chỉ còn ảnh và một hoặc nhiều tranh, không cần map. Chính paper ghi rõ ba hạn chế của các phương pháp trước, trong đó có việc phụ thuộc ràng buộc thêm như semantic mask, và gọi tên SCSA là phương pháp dựa trên mask. Hình bên phải là Fig. 1(b) của paper: ảnh được tự gom cụm, mỗi cụm ghép với cụm hợp nhất trong các tranh, rồi tối ưu ra kết quả.
 - **Bấm 2 · Ba bước:** Một: tự chia vùng, gom cụm K-means trên đặc trưng của Stable Diffusion 1.5, sau đó gộp và tách cụm cho gọn. Hai: ghép vùng, so độ giống từng cặp cụm bằng thống kê đặc trưng, đặc trưng ngữ nghĩa DINOv2 và vị trí, với nhiều tranh cùng lúc. Ba: tô theo vùng, dùng một loss style theo từng cặp cụm và một loss giữ bố cục để dẫn quá trình lấy mẫu của diffusion. Không train gì cả, giống SCSA. Có thể nói: luật “chỉ lấy style từ vùng cùng nhãn” vẫn còn, chỉ là nhãn giờ do máy tự tìm.
-- **Bấm 3 · Cái giá:** Đổi lại: khoảng 30 giây mỗi ảnh trên RTX 4090 vì phải tối ưu 150 bước, paper nói ghép thêm mô hình lấy mẫu nhanh thì còn khoảng 8 giây, 28 bước. Và chính tác giả ghi hạn chế: cụm sai thì ảnh bị tô vỡ từng phần; khi đó có thể đưa map tay hoặc SAM vào làm map ban đầu. Paper chỉ so với SCSA bằng hình (Fig. 7, dùng kết quả có sẵn trong repo SCSA), không có bảng số, nên mình không kết luận bên nào tốt hơn về số liệu. Dẫn: Hết phần trình bày.
+- **Bấm 3 · Cái giá:** Đổi lại: khoảng 30 giây mỗi ảnh trên RTX 4090 vì phải tối ưu 150 bước, paper nói ghép thêm mô hình lấy mẫu nhanh thì còn khoảng 8 giây, 28 bước. Và chính tác giả ghi hạn chế: cụm sai thì ảnh bị tô vỡ từng phần; khi đó có thể đưa map tay hoặc SAM vào làm map ban đầu. Paper chỉ so với SCSA bằng hình (Fig. 7, dùng kết quả có sẵn trong repo SCSA), không có bảng số, nên mình không kết luận bên nào tốt hơn về số liệu. Dẫn: StyleGallery bỏ được bản đồ nhưng vẫn dùng mặt nạ cứng theo cụm. Proposal của nhóm sửa đúng gốc đó, bắt đầu từ một lỗi tìm thấy trong code SCSA.
 
-### Slide 46 · SCSA
+### Slide 46 · Tranh không có trời: SCSA hỏng âm thầm
+
+**Số bước:** 5 · **Thời lượng:** 3 phút · **Nguồn:** proposal (`proposal/07-proposal-khac-phuc-scsa.md`, mục 2): đọc code gốc `SANet+SCSA/function.py`, `SCSA.py` và chạy lại công thức trên dữ liệu giả
+
+**Nói:**
+
+- **Tranh không có trời:** Proposal bắt đầu từ một lỗi nhóm tìm thấy. Quay lại ví dụ quen thuộc: ảnh Yosemite có bốn vùng trời, vách núi, rừng, dãy xa.
+- **Bấm 1 · Cắt trời:** Giờ cắt bỏ phần trời của tranh, khoảng một phần tư phía trên. Tranh chỉ còn vách núi, rừng, dãy xa. Đây là chuyện thường gặp khi dùng ảnh thật: ảnh có thứ mà tranh không vẽ.
+- **Bấm 2 · Cả hàng bị cấm:** Lấy một điểm trời của ảnh. Luật của SCSA: chỉ lấy style từ vùng trời bên tranh. Nhưng tranh không còn trời, nên mọi ô trong hàng attention đều bị cấm. Paper không nói gì về trường hợp này.
+- **Bấm 3 · Chia đều:** Code gốc không gán âm vô cùng thật mà gán số âm lớn nhất của float. Mọi ô bằng nhau, nên softmax chia đều, mỗi ô 1 phần N. Cả SCA lẫn SSA trả về trung bình cộng của cả tranh: không lỗi, không cảnh báo, nhưng không còn đúng vùng nữa.
+- **Bấm 4 · NaN:** Tệ hơn ở S-AdaIN: code chia tổng cho số điểm của vùng tranh, mà số điểm bằng 0, nên ra NaN. Kết quả được cộng dồn vào một tensor chung, và NaN nhân 0 vẫn là NaN, nên NaN lan ra toàn ảnh. Nhóm đã đọc code gốc và chạy lại đúng các công thức này trên dữ liệu giả; việc chạy trên ảnh thật là bước đầu tiên của proposal. Dẫn: Sửa thế nào? Thay mặt nạ cứng bằng độ tin cậy.
+
+### Slide 47 · Đề xuất: mặt nạ mềm theo độ tin cậy
+
+**Số bước:** 5 · **Thời lượng:** 3,5 phút · **Nguồn:** proposal, mục 4; giá trị c trên thanh là minh hoạ
+
+**Nói:**
+
+- **Ba bước:** Đề xuất của nhóm, tên tạm là Soft-SCSA. Ba bước: SAM 2 tự chia vùng cả ảnh và tranh; ghép vùng với vùng bằng DINOv2, CLIP, cộng màu và vị trí; mỗi vùng ảnh có một độ tin cậy c, được hiệu chỉnh trên 69 bộ có bản đồ tay của SCSA.
+- **Bấm 1 · Công thức:** Thay mặt nạ cứng bằng một prior π. Với xác suất c, điểm q tin vào phép ghép và trải đều sự chú ý trên vùng tranh được ghép. Với xác suất 1 trừ c, nó trải đều trên cả tranh. Cộng tau nhân log π vào attention thay cho bước gán âm vô cùng. S-AdaIN dùng cùng trọng số, nên không bao giờ chia cho 0.
+- **Bấm 2 · Hai đầu:** Tính chất quan trọng: c bằng 0 thì π là hằng số, softmax không đổi, ta được đúng attention gốc của mô hình. c bằng 1 và ghép chắc chắn thì các vùng khác nhận âm vô cùng, ta được đúng SCSA. SCSA và attention thường là hai đầu của cùng một công thức.
+- **Bấm 3 · Từng vùng:** Mỗi vùng tự đứng ở một điểm trên thanh. Rừng và vách núi ghép chắc nên gần SCSA. Dãy xa không chắc nên ở giữa. Trời không có cặp, c thấp, nên gần attention gốc. Các số này là minh hoạ.
+- **Bấm 4 · Chốt:** Không hàng nào bị cấm hết, nên hết NaN, và vùng không có cặp tự lùi về style chung, không cần luật riêng. Phương pháp vẫn không train, vẫn cắm được vào SANet, StyTr2, StyleID như SCSA. Nói thật về độ mới: tự sinh mặt nạ đã có ở ReStyle3D, StyleGallery; cộng log khối lượng theo vùng vào attention đã có ở MAST 2026, nhưng MAST dùng mặt nạ người dùng và cho vùng không gán giữ nội dung. Cái mới của nhóm là khối lượng lấy từ độ tin cậy ghép tự động, phần không chắc lùi về style chung, áp cho cả attention lẫn S-AdaIN. Dẫn: Cùng độ tin cậy này đem sang StyleGallery được không?
+
+### Slide 48 · Cùng độ tin cậy, đem sang StyleGallery
+
+**Số bước:** 5 · **Thời lượng:** 2,5 phút · **Nguồn:** proposal mục 4.9; StyleGallery (arXiv 2603.10354, Eq. 7–9, Fig. 1(b)); Attention Distillation (arXiv 2502.20235); ArtFID từ Bảng 1 của SuRe (arXiv 2511.06365)
+
+**Nói:**
+
+- **StyleGallery:** Cùng độ tin cậy này có dùng được cho StyleGallery không? Nhắc lại: StyleGallery tự chia vùng, nhưng trong loss theo vùng nó xoá cứng về 0 mọi điểm khác cụm. Nó không có độ tin cậy, và không nói gì về cụm không có cặp. Trên bảng của SuRe, StyleGallery có ArtFID 27,61, thua cả Attention Distillation không dùng vùng, 24,70; trên bảng của chính tác giả thì ngược lại. Tức là mặt nạ cứng lúc giúp, lúc hại.
+- **Bấm 1 · Hình:** Hình là Fig. 1(b) của StyleGallery: gom cụm, ghép cụm, rồi tối ưu ảnh theo từng cặp cụm.
+- **Bấm 2 · Soft-SG:** Đề xuất Soft-SG: giữ nguyên phần gom cụm và ghép cụm của StyleGallery, chỉ thay mục tiêu xoá cứng trong loss bằng một mục tiêu attention có cùng prior pi như Soft-SCSA.
+- **Bấm 3 · Hai đầu:** Hai đầu lại khớp: c bằng 0 thì đúng loss của Attention Distillation, không vùng; c bằng 1 thì đúng loss của StyleGallery. Cụm ghép chắc học style theo vùng, cụm không chắc học style chung. Hai đầu chỉ khớp khít khi các thiết lập khác giống nhau, việc này phải kiểm tra trong code.
+- **Bấm 4 · Chốt:** Một module dùng được cho hai họ mô hình: SCSA chạy một lượt qua mạng, và StyleGallery tối ưu trên diffusion. Phần này cần GPU, khoảng 15 đến 20 giờ trên Colab. Dẫn: Làm sao biết mềm thật sự tốt hơn cứng? Cần một cách kiểm chứng.
+
+### Slide 49 · Kiểm chứng: cắt tranh, làm nhiễu bản đồ
+
+**Số bước:** 4 · **Thời lượng:** 2,5 phút · **Nguồn:** proposal, mục 5 và 7
+
+**Nói:**
+
+- **Lệch nhãn:** Kiểm chứng thế nào? Thứ nhất, tạo lệch nhãn có kiểm soát ngay từ dữ liệu của SCSA: cắt tranh để một hoặc vài vùng biến mất, như vừa cắt trời. Nhờ vậy biết chắc vùng nào mất cặp. Bốn mức: 0, 25, 50, 75 phần trăm diện tích ảnh không có cặp; hình là minh hoạ.
+- **Bấm 1 · Nhiễu bản đồ:** Thứ hai, làm nhiễu bản đồ tay có kiểm soát: lệch biên vài pixel, đổi nhãn từng mảng. Đo xem chất lượng tụt nhanh hay chậm khi nhiễu tăng. Với StyleGallery thì làm hỏng cụm theo cùng cách.
+- **Bấm 2 · So với:** So với bốn cách: mô hình gốc không mặt nạ; SCSA với bản đồ tay, coi là giới hạn trên; SCSA với vùng tự động nhưng mặt nạ cứng; và SCSA lùi cứng về toàn cục, là bản sửa tối thiểu. Cùng chạy trên SANet và StyTr2.
+- **Bấm 3 · Thành công:** Thành công khi: nhãn khớp thì không kém bản đồ tay quá 10% SSL; lệch nhãn thì 0% hỏng và hài hoà hơn lùi cứng; nhiễu tăng thì tụt chậm hơn mặt nạ cứng. Kế hoạch 12 tuần, SANet và StyTr2 chạy được trên máy, StyleID dùng Colab. Chi tiết trong proposal khoảng mười trang. Dẫn: Hết phần trình bày.
+
+### Slide 50 · SCSA
 
 **Số bước:** 1 · **Thời lượng:** 1 phút · **Nguồn:** kết quả thật từ paper
 
@@ -612,17 +663,19 @@ Cấu trúc: một mạch hỏi → đáp. Câu hỏi mở màn (vì sao vách n
 
 ## Nếu thiếu thời gian
 
-Bản đầy đủ ~110 phút.
+Bản đầy đủ ~121,5 phút.
 
 - **Bớt ~12 phút:** bỏ 7 (Mười năm), 14 (Softmax), 25 (S-AdaIN), 29 (Trộn hai nhánh).
 - **Bớt thêm ~24 phút:** bỏ 12 (Lưới điểm), 13 (Attention), 15 (Universal Attention), 17 (Lỗi 1: sai vùng), 18 (Lỗi 2 và 3), 27 (Ba ma trận), 36 (Kết quả thật), 39 (Ablation). Khi bỏ slide softmax thì nói lướt ý “softmax không nhìn nhãn” ở slide công thức attention.
-- **Không bỏ** (mục giảng viên yêu cầu): 6 (Vì sao quan trọng), 11 (Phát biểu bài toán), 16 (Công thức attention), 28 (Công thức SCA, SSA), 30 (Thuật toán), 32 (Huấn luyện và điểm mới), 38 (So với phương pháp khác), 40 (Điểm mạnh), 41 (Hạn chế), 43 (Tóm tắt), 44 (Hướng phát triển).
+- **Không bỏ** (mục giảng viên yêu cầu): 6 (Vì sao quan trọng), 11 (Phát biểu bài toán), 16 (Công thức attention), 28 (Công thức SCA, SSA), 30 (Thuật toán), 32 (Huấn luyện và điểm mới), 38 (So với phương pháp khác), 40 (Điểm mạnh), 41 (Hạn chế), 43 (Tóm tắt), 44 (Hướng phát triển), 46–49 (proposal).
 
 ## Câu hỏi thường gặp
 
 | Câu hỏi | Trả lời ngắn |
 | --- | --- |
-| Không có semantic map thì sao? | Không dùng được: map là đầu vào bắt buộc. Hướng mở: sinh map bằng mô hình phân đoạn rồi khớp nhãn hai bên. |
+| Không có semantic map thì sao? | Không dùng được: map là đầu vào bắt buộc. Proposal của nhóm: SAM 2 tự chia vùng, ghép vùng ↔ vùng bằng DINOv2/CLIP, không cần tên nhãn. |
+| Ảnh có vùng mà tranh không có thì SCSA làm gì? | Paper không nói. Theo code gốc: attention chia đều 1/N (trung bình cả tranh), S-AdaIN chia 0/0 ra NaN lan ra toàn ảnh. Đã chạy lại công thức; chưa chạy trên ảnh thật. |
+| Soft-SCSA khác ReStyle3D, StyleGallery ở đâu? | ReStyle3D tự sinh mặt nạ nhưng lùi cứng về toàn cục, chỉ trên diffusion; StyleGallery mặt nạ cứng theo cụm, chỉ diffusion. Soft-SCSA lùi mềm theo độ tin cậy cho cả attention lẫn S-AdaIN, cắm vào CNN/Transformer/Diffusion như SCSA. |
 | Vì sao SCA hỏi bằng map mà không bằng ảnh? | Để mọi điểm trong vùng hỏi cùng một câu, nhận cùng một tông. Hỏi bằng ảnh thì chỉ sửa được lỗi sai vùng. |
 | Top-1 có làm lặp texture không? | Có thể. Trên lưới minh hoạ, một mảnh tranh bị SSA dùng lại 19 lần. Paper không đo điều này. |
 | Vì sao StyleID + SCSA giữ bố cục kém hơn? | Paper không giải thích sâu. Giả thuyết: hỏi bằng map làm mất chi tiết, phần pha feature ảnh chưa bù đủ. |

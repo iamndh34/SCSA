@@ -1,0 +1,37 @@
+<template>
+<style>
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-Regular.ttf') format('truetype'); font-weight:400; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-Medium.ttf') format('truetype'); font-weight:500; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-SemiBold.ttf') format('truetype'); font-weight:600; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-Bold.ttf') format('truetype'); font-weight:700; font-display:block; }
+@font-face { font-family:'Be Vietnam Pro'; src:url('assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype'); font-weight:800; font-display:block; }
+@font-face { font-family:'JetBrains Mono'; src:url('assets/fonts/JetBrainsMono.ttf') format('truetype'); font-weight:100 800; font-display:block; }
+#root { position:absolute; inset:0; background:#EDEFF1; }
+</style>
+<div id="root" data-composition-id="psg" data-width="1920" data-height="1080">
+<div class="sc">
+<h1 id="psg-title" class="t" style="top:108px;font-size:66px;width:1536px"><span class="psg-tw">Cùng</span> <span class="psg-tw">độ</span> <span class="psg-tw">tin</span> <span class="psg-tw">cậy,</span> <span class="psg-tw">đem</span> <span class="psg-tw">sang</span> <span class="psg-tw" style="color:#C2185B">StyleGallery</span></h1><div id="sg2-h" class="lb" style="left:192px;top:240px;width:760px;font-size:38px;color:#16181C;text-align:left;font-weight:800">StyleGallery: mặt nạ vẫn cứng</div><div id="sg2-l0" class="lb" style="left:192px;top:304px;width:760px;font-size:32px;color:#4B5260;text-align:left;font-weight:500">Loss theo vùng xoá cứng về 0 điểm khác cụm</div><div id="sg2-l1" class="lb" style="left:192px;top:360px;width:760px;font-size:32px;color:#4B5260;text-align:left;font-weight:500">Không có độ tin cậy; cụm không cặp: không nói</div><div id="sg2-l2" class="lb" style="left:192px;top:416px;width:760px;font-size:32px;color:#16181C;text-align:left;font-weight:600">Bảng của SuRe: ArtFID 27,61, <span style="color:#C2185B">thua</span> AD 24,70</div><div id="sg2-fig" class="print" style="left:1000px;top:240px;width:728px;height:314px;padding:12px;"><img src="assets/img/stylegallery_fig1b.jpg" alt="" style="width:704px;height:290px;object-fit:contain;display:block"></div><div id="sg2-h2" class="lb" style="left:192px;top:588px;width:1536px;font-size:38px;color:#16181C;text-align:left;font-weight:800">Soft-SG: mục tiêu của loss mang cùng prior</div><div id="sg2-eq" class="lb" style="left:192px;top:644px;width:1536px;font-size:46px;font-weight:600;white-space:nowrap;letter-spacing:0">mục tiêu của cụm i = softmax( Q·K<sub style="font-size:max(28px,0.7em)">s</sub><sup style="font-size:28px">T</sup> + log π<sub style="font-size:max(28px,0.7em)">i</sub> )·V<sub style="font-size:max(28px,0.7em)">s</sub></div><svg class="ov" width="1920" height="1080" viewBox="0 0 1920 1080"><path id="sg2-bar" d="M300 790 L1620 790" stroke="#16181C" stroke-width="6" fill="none" stroke-linecap="round"/><path id="sg2-t0" d="M300 768 L300 812" stroke="#16181C" stroke-width="6"/><path id="sg2-t1" d="M1620 768 L1620 812" stroke="#16181C" stroke-width="6"/></svg><div id="sg2-mid" class="lb" style="left:560px;top:722px;width:800px;font-size:32px;color:#4B5260;text-align:center;font-weight:600">mỗi cụm tự đứng giữa, theo độ tin cậy c</div><div id="sg2-e0" class="lb" style="left:192px;top:818px;width:620px;font-size:34px;color:#16181C;text-align:left;font-weight:800">c = 0 · Attention Distillation</div><div id="sg2-e1" class="lb" style="left:1108px;top:818px;width:620px;font-size:34px;color:#16181C;text-align:right;font-weight:800">c = 1 · StyleGallery</div><p id="sg2-end" class="ln" style="left:192px;top:878px;width:1536px;font-size:40px;font-weight:600;color:#16181C;text-align:left">Một module, hai họ mô hình: SCSA và StyleGallery.</p><p id="sg2-src" class="ln" style="left:192px;top:936px;width:1536px;font-size:30px;font-weight:500;color:#4B5260;text-align:left">AD: CVPR 2025 · StyleGallery: CVPR 2026 · ArtFID trên benchmark của SuRe (arXiv 2511.06365)</p>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".psg-tw",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.13,ease:"power2.out",stagger:0.067},0.1);
+tl.fromTo("#sg2-h",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.18,ease:"power2.out"},0.3);
+tl.fromTo("#sg2-l0",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},0.5);
+tl.fromTo("#sg2-l1",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},0.75);
+tl.fromTo("#sg2-l2",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},1.0);
+tl.fromTo("#sg2-fig",{opacity:0,y:28,scale:0.985},{opacity:1,y:0,scale:1,duration:0.8,ease:"expo.out"},1.9);
+tl.fromTo("#sg2-h2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.18,ease:"power2.out"},2.9);
+tl.fromTo("#sg2-eq",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.25,ease:"power2.out"},3.1);
+tl.fromTo("#sg2-bar",{strokeDasharray:1400,strokeDashoffset:1400},{strokeDashoffset:0,duration:0.6,ease:"power2.inOut"},4.0);
+tl.fromTo("#sg2-t0",{opacity:0},{opacity:1,duration:0.2,ease:"power2.out"},4.0);
+tl.fromTo("#sg2-t1",{opacity:0},{opacity:1,duration:0.2,ease:"power2.out"},4.5);
+tl.fromTo("#sg2-e0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.18,ease:"power2.out"},4.2);
+tl.fromTo("#sg2-e1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.18,ease:"power2.out"},4.6);
+tl.fromTo("#sg2-mid",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},4.8);
+tl.fromTo("#sg2-end",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},5.6);
+tl.fromTo("#sg2-src",{opacity:0},{opacity:1,duration:0.35,ease:"power2.out"},5.7);
+window.__timelines["psg"] = tl;
+if (window.hfPlayForward) window.hfPlayForward(tl);
+</script>
+</template>

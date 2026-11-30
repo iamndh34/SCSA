@@ -3,9 +3,9 @@ import json, math, re, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from lib import ROOT, scene, FONTFACE, INK, GROUND, ACC
-import s_open, s_ctx, s_base, s_prob, s_meth, s_res
+import s_open, s_ctx, s_base, s_prob, s_meth, s_res, s_prop
 
-by = {s["id"]: s for mod in (s_open, s_ctx, s_base, s_prob, s_meth, s_res) for s in mod.S}
+by = {s["id"]: s for mod in (s_open, s_ctx, s_base, s_prob, s_meth, s_res, s_prop) for s in mod.S}
 for k in range(5):
     c = s_open.chapter(k); by[c["id"]] = c
 ORDER = ["cover", "hook", "roadmap",
@@ -13,7 +13,7 @@ ORDER = ["cover", "hook", "roadmap",
          "ch2", "maps", "task", "grid", "attn", "softmax", "ua", "uaf", "err1", "err23", "fixmap", "minute",
          "ch3", "pipe", "sca", "adain", "sadain", "ssa", "matrices", "maskf", "mix", "algo", "plug", "train",
          "ch4", "metrics", "sslx", "results", "ssl", "compare", "ablation", "strengths", "limits",
-         "ch5", "summary", "future", "next", "end"]
+         "ch5", "summary", "future", "next", "pfail", "psoft", "psg", "ptest", "end"]
 SL = [by[i] for i in ORDER]
 from settle import settle
 for s_ in SL:  # never pause a step while its motion is still running

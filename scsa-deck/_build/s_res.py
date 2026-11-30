@@ -298,11 +298,11 @@ S.append(dict(id=sid, label="Điểm mạnh", dur=5.2, frags=[1.0, 2.4, 3.2, 4.0
 
 # ---------------- future directions ----------------
 sid = "future"
-FU = [("Bản đồ nhãn vẽ tay", "Sinh map tự động", "SAM 2 + CLIP, ghép nhãn hai bên bằng embedding"),
-      ("Vùng không có cặp", "Có phương án dự phòng", "lùi về attention thường hoặc vùng gần nghĩa"),
+FU = [("Bản đồ nhãn vẽ tay", "Tự chia và ghép vùng", "SAM 2 + DINOv2/CLIP, ghép vùng ↔ vùng"),
+      ("Vùng không có cặp", "Lùi mềm về style chung", "theo độ tin cậy ghép; hết NaN, hết trung bình đều"),
+      ("Bản đồ sai một chút", "Mặt nạ mềm thay mặt nạ cứng", "ghép không chắc thì tin ít, không cấm hẳn"),
       ("Tốn thời gian, bộ nhớ", "Tính riêng từng vùng", "O(N·M) → O(Σ Nᵢ·Mᵢ); SSA = tìm láng giềng gần"),
-      ("SSA top-1 cứng", "Top-k có nhiệt độ", "giữ nét cọ mà mượt hơn ở biên vùng"),
-      ("91 bộ, SSL tự đặt", "Benchmark lớn, đo độc lập", "MS-COCO × WikiArt; ArtFID, LPIPS, CLIP")]
+      ("SSA top-1 cứng", "Top-k có nhiệt độ", "giữ nét cọ mà mượt hơn ở biên vùng")]
 m = title(sid, "Hướng phát triển: mỗi hạn chế một lối mở")
 paths = ""
 for i, (a, b_, c) in enumerate(FU):
@@ -312,7 +312,7 @@ for i, (a, b_, c) in enumerate(FU):
     m += label(f"fu-c{i}", c, 900, y + 54, 828, 32, INK2, weight=500)
     paths += f'<path id="fu-r{i}" d="M760 {y+24} L860 {y+24}" stroke="{INK}" stroke-width="4" fill="none"/><path id="fu-h{i}" d="M848 {y+12} L868 {y+24} L848 {y+36}Z" fill="{INK}"/>'
 m += svg(paths)
-m += line("fu-end", f'Bốn hướng đầu là bốn module trong {acc("proposal")} của nhóm.', 900, 40)
+m += line("fu-end", f'Ba hướng đầu chung một gốc là mặt nạ {acc("cứng")}: đó là proposal của nhóm.', 900, 40)
 js = [WORDS(f"{sid}-tw", 0.1)]
 for i in range(5):
     t = 0.4 + 1.0 * i
